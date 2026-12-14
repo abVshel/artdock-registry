@@ -1,0 +1,514 @@
+name: Reusable Expo Android Build & ArtDock Registry Sync
+
+on:
+  workflow_call:
+    inputs:
+      apk_filename:
+        description: 'Output APK filename for the build and GitHub Release asset'
+        required: false
+        type: string
+        default: 'app-release.apk'
+      app_status:
+        description: 'Application release status in ArtDock registry (e.g. stable, beta, development)'
+        required: false
+        type: string
+        default: 'stable'
+      eas_profile:
+        description: 'EAS build profile used for local Android APK compilation'
+        required: false
+        type: string
+        default: 'preview'
+      whats_new:
+        description: 'Optional release highlights (newline or semicolon separated); falls back to git commits when empty'
+        required: false
+        type: string
+        default: ''
+    secrets:
+      EXPO_TOKEN:
+        description: 'Expo access token for EAS CLI local build'
+        required: true
+      REGISTRY_REPO_TOKEN:
+        description: 'GitHub token with write access to abVshel/artdock-registry'
+        required: true
+
+jobs:
+  build-and-publish:
+    name: Build APK & Sync ArtDock Registry
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout caller repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: ${{ hashFiles('package-lock.json', 'npm-shrinkwrap.json') != '' && 'npm' || '' }}
+
+      - name: Setup Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ] || [ -f npm-shrinkwrap.json ]; then
+            npm ci
+          else
+            npm install --no-package-lock
+          fi
+
+      - name: Build Android APK locally with EAS CLI
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          EAS_PROFILE: ${{ inputs.eas_profile }}
+          APK_FILENAME: ${{ inputs.apk_filename }}
+        run: |
+          CLEAN_APK_FILENAME="${APK_FILENAME#./}"
+          if [ -z "$CLEAN_APK_FILENAME" ]; then
+            echo "Error: apk_filename must not be empty." >&2
+            exit 1
+          fi
+          npx --yes eas-cli build --platform android --profile "$EAS_PROFILE" --local --non-interactive --output "./$CLEAN_APK_FILENAME"
+          if [ ! -f "./$CLEAN_APK_FILENAME" ]; then
+            echo "Error: Expected APK file ./$CLEAN_APK_FILENAME was not generated." >&2
+            exit 1
+          fi
+
+      - name: Resolve metadata from app.json
+        id: resolve-metadata
+        env:
+          INPUT_APK_FILENAME: ${{ inputs.apk_filename }}
+          INPUT_APP_STATUS: ${{ inputs.app_status }}
+          INPUT_WHATS_NEW: ${{ inputs.whats_new }}
+        run: |
+          cat <<'EOF' > "$RUNNER_TEMP/resolve-metadata.cjs"
+          const fs = require('fs');
+          const path = require('path');
+          const { execFileSync } = require('child_process');
+
+          const TECHNICAL_NOISE_RE = /(?:\bbump\s+version(?:code)?\b|\bversion\s+bump\b|\bupdate\s+workflow\b|\bmerge\s+branch\b|\bmerge\s+pull\s+request\b|^\s*(?:chore(?:\([^)]*\))?|ci(?:\([^)]*\))?|build(?:\([^)]*\))?|release(?:\([^)]*\))?)\s*:)/i;
+          const FEAT_FIX_RE = /^(?:feat|fix)(?:\([^)]+\))?!?:\s*(.+)$/i;
+
+          function pickString(value) {
+            return typeof value === 'string' ? value.trim() : '';
+          }
+
+          function capitalize(text) {
+            if (!text) return '';
+            return text.charAt(0).toUpperCase() + text.slice(1);
+          }
+
+          function cleanManualLine(line) {
+            return line.replace(/^\s*(?:[-*•]+|\d+[.)])\s*/, '').trim();
+          }
+
+          function addWhatsNewItem(list, seen, rawText) {
+            const cleaned = capitalize(rawText.trim());
+            if (!cleaned || TECHNICAL_NOISE_RE.test(cleaned)) return;
+            const key = cleaned.toLowerCase();
+            if (seen.has(key)) return;
+            seen.add(key);
+            list.push(cleaned);
+          }
+
+          function runGit(args) {
+            return execFileSync('git', args, {
+              encoding: 'utf8',
+              stdio: ['ignore', 'pipe', 'pipe'],
+            }).trim();
+          }
+
+          function getCommitsSincePreviousTag(currentTag) {
+            let tagsAtHead = new Set();
+            try {
+              const rawHeadTags = runGit(['tag', '--points-at', 'HEAD', '--list', 'v*']);
+              if (rawHeadTags) {
+                tagsAtHead = new Set(
+                  rawHeadTags.split(/\r?\n/).map((tag) => tag.trim()).filter(Boolean)
+                );
+              }
+            } catch {
+              // Ignore if repository has no tags yet
+            }
+
+            let mergedTags = [];
+            try {
+              const rawMergedTags = runGit([
+                '-c',
+                'versionsort.suffix=-',
+                'tag',
+                '--merged',
+                'HEAD',
+                '--list',
+                'v*',
+                '--sort=-v:refname',
+              ]);
+              if (rawMergedTags) {
+                mergedTags = rawMergedTags
+                  .split(/\r?\n/)
+                  .map((tag) => tag.trim())
+                  .filter(Boolean);
+              }
+            } catch {
+              mergedTags = [];
+            }
+
+            const previousTag = mergedTags.find(
+              (tag) => tag !== currentTag && !tagsAtHead.has(tag)
+            ) || null;
+
+            const logArgs = previousTag
+              ? ['log', `${previousTag}..HEAD`, '--no-merges', '--pretty=format:%s']
+              : ['log', 'HEAD', '--no-merges', '-n', '50', '--pretty=format:%s'];
+
+            try {
+              const rawLog = runGit(logArgs);
+              if (!rawLog) {
+                return { previousTag, commits: [] };
+              }
+              const commits = rawLog
+                .split(/\r?\n/)
+                .map((line) => line.trim())
+                .filter(Boolean);
+              return { previousTag, commits };
+            } catch {
+              return { previousTag, commits: [] };
+            }
+          }
+
+          function main() {
+            const appJsonPath = path.resolve(process.cwd(), 'app.json');
+            if (!fs.existsSync(appJsonPath)) {
+              throw new Error(`app.json not found at ${appJsonPath}`);
+            }
+
+            let parsedAppJson;
+            try {
+              parsedAppJson = JSON.parse(fs.readFileSync(appJsonPath, 'utf8'));
+            } catch (error) {
+              throw new Error(`Failed to parse app.json: ${error.message}`);
+            }
+
+            const expo = parsedAppJson && typeof parsedAppJson === 'object' &&
+              parsedAppJson.expo && typeof parsedAppJson.expo === 'object'
+              ? parsedAppJson.expo
+              : parsedAppJson;
+
+            if (!expo || typeof expo !== 'object') {
+              throw new Error('Invalid app.json structure: expected an "expo" configuration object.');
+            }
+
+            const repository = pickString(process.env.GITHUB_REPOSITORY);
+            if (!repository || !repository.includes('/')) {
+              throw new Error(`Invalid or missing GITHUB_REPOSITORY: "${repository}"`);
+            }
+
+            const gitRef = pickString(process.env.GITHUB_REF);
+            const refName = pickString(process.env.GITHUB_REF_NAME);
+            const refType = pickString(process.env.GITHUB_REF_TYPE);
+            const isTagRef = refType === 'tag' || gitRef.startsWith('refs/tags/');
+
+            const id = pickString(expo?.android?.package);
+            if (!id || !/^[a-zA-Z][a-zA-Z0-9_]*(?:\.[a-zA-Z][a-zA-Z0-9_]*)+$/.test(id)) {
+              throw new Error(
+                `Invalid or missing expo.android.package ("${id}") in app.json. Expected a valid Android package name (e.g. com.example.app).`
+              );
+            }
+
+            const version = pickString(expo?.version);
+            if (!version || !/^\d+\.\d+(?:\.\d+)?(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(version)) {
+              throw new Error(
+                `Invalid or missing expo.version ("${version}") in app.json. Expected a valid version string (e.g. 1.0.0).`
+              );
+            }
+
+            const rawBuildNumber = expo?.android?.versionCode;
+            let buildNumber = NaN;
+            if (typeof rawBuildNumber === 'number') {
+              buildNumber = rawBuildNumber;
+            } else if (typeof rawBuildNumber === 'string' && /^\d+$/.test(rawBuildNumber.trim())) {
+              buildNumber = Number.parseInt(rawBuildNumber.trim(), 10);
+            }
+            if (!Number.isInteger(buildNumber) || buildNumber <= 0) {
+              throw new Error(
+                `Invalid or missing expo.android.versionCode ("${rawBuildNumber}") in app.json. Expected a positive integer.`
+              );
+            }
+
+            const repoName = repository.split('/')[1].trim();
+            const name = pickString(expo?.name) || pickString(expo?.slug) || repoName;
+            if (!name) {
+              throw new Error('Missing expo.name in app.json.');
+            }
+
+            const description =
+              pickString(expo?.description) ||
+              `Aplikasi Android ${name} yang dirilis melalui ArtDock Station.`;
+
+            let rawIconPath =
+              pickString(expo?.icon) ||
+              pickString(expo?.android?.adaptiveIcon?.foregroundImage);
+            if (!rawIconPath) {
+              const fallbackIcons = ['assets/images/icon.png', 'assets/icon.png'];
+              rawIconPath = fallbackIcons.find((candidate) =>
+                fs.existsSync(path.resolve(process.cwd(), candidate))
+              ) || '';
+            }
+
+            const cleanIconPath = rawIconPath.replace(/^(?:\.\/|\/)+/, '');
+            const iconRef = isTagRef && refName ? refName : 'main';
+            let iconUrl = '';
+            if (cleanIconPath) {
+              iconUrl = /^https?:\/\//i.test(cleanIconPath)
+                ? cleanIconPath
+                : `https://raw.githubusercontent.com/${repository}/${iconRef}/${cleanIconPath}`;
+            }
+
+            const currentTag = isTagRef ? refName : '';
+            const { previousTag, commits } = getCommitsSincePreviousTag(currentTag);
+
+            const manualWhatsNew = pickString(process.env.INPUT_WHATS_NEW);
+            let whatsNew = [];
+            const seenWhatsNew = new Set();
+
+            if (manualWhatsNew) {
+              const splitter = /[\r\n]/.test(manualWhatsNew) ? /\r?\n/ : /;/;
+              for (const rawLine of manualWhatsNew.split(splitter)) {
+                const line = cleanManualLine(rawLine);
+                if (!line || TECHNICAL_NOISE_RE.test(line)) continue;
+                const match = line.match(FEAT_FIX_RE);
+                addWhatsNewItem(whatsNew, seenWhatsNew, match ? match[1] : line);
+                if (whatsNew.length >= 4) break;
+              }
+            } else {
+              for (const subject of commits) {
+                if (TECHNICAL_NOISE_RE.test(subject)) continue;
+                const match = subject.match(FEAT_FIX_RE);
+                if (!match) continue;
+                addWhatsNewItem(whatsNew, seenWhatsNew, match[1]);
+                if (whatsNew.length >= 4) break;
+              }
+            }
+
+            if (whatsNew.length === 0) {
+              whatsNew = [
+                `Pembaruan stabilitas dan peningkatan performa aplikasi ${name} ${version}.`,
+              ];
+            }
+
+            const changelogCommits = commits
+              .filter(
+                (subject) =>
+                  !/^(?:chore\((?:release|registry)\)|ci|build)\s*:|\bmerge\s+(?:branch|pull request)\b|\bupdate\s+workflow\b/i.test(
+                    subject
+                  )
+              )
+              .slice(0, 10);
+
+            const changelog = (
+              changelogCommits.length > 0
+                ? changelogCommits.map((subject) => `• ${subject}`)
+                : whatsNew.map((item) => `• ${item}`)
+            ).join('\n');
+
+            const releaseBody = [
+              `### What's New`,
+              '',
+              ...whatsNew.map((item) => `- ${item}`),
+            ].join('\n');
+
+            const cleanApkFilename =
+              pickString(process.env.INPUT_APK_FILENAME).replace(/^(?:\.\/)+/, '') ||
+              'app-release.apk';
+            const apkAssetName = path.basename(cleanApkFilename);
+            const status = pickString(process.env.INPUT_APP_STATUS) || 'stable';
+            const releaseRef = refName || `v${version}`;
+
+            const metadata = {
+              id,
+              name,
+              description,
+              version,
+              buildNumber,
+              status,
+              repoUrl: `https://github.com/${repository}`,
+              apkUrl: `https://github.com/${repository}/releases/download/${releaseRef}/${apkAssetName}`,
+              iconUrl,
+              whatsNew,
+              changelog,
+            };
+
+            const metadataFile = path.join(
+              process.env.RUNNER_TEMP || '/tmp',
+              'artdock-metadata.json'
+            );
+            fs.writeFileSync(metadataFile, JSON.stringify(metadata, null, 2) + '\n', 'utf8');
+
+            const githubOutput = process.env.GITHUB_OUTPUT;
+            if (githubOutput) {
+              const delimiter = `EOF_ARTDOCK_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+              const outputLines = [
+                `metadata_file=${metadataFile}`,
+                `app_id=${id}`,
+                `app_name=${name}`,
+                `app_version=${version}`,
+                `clean_apk_filename=${cleanApkFilename}`,
+                `release_body<<${delimiter}`,
+                releaseBody,
+                delimiter,
+              ];
+              fs.appendFileSync(githubOutput, outputLines.join('\n') + '\n', 'utf8');
+            }
+
+            console.log(`Resolved metadata for ${id} (${name} v${version}, build ${buildNumber})`);
+            console.log(`Previous v* tag: ${previousTag || 'none'}`);
+            console.log(`whatsNew (${whatsNew.length}):`, JSON.stringify(whatsNew));
+          }
+
+          main();
+          EOF
+          node "$RUNNER_TEMP/resolve-metadata.cjs"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ./${{ steps.resolve-metadata.outputs.clean_apk_filename }}
+          tag_name: ${{ github.ref_name }}
+          body: ${{ steps.resolve-metadata.outputs.release_body }}
+
+      - name: Checkout ArtDock registry repository
+        uses: actions/checkout@v4
+        with:
+          repository: abVshel/artdock-registry
+          ref: main
+          path: _artdock-registry
+          token: ${{ secrets.REGISTRY_REPO_TOKEN }}
+
+      - name: Upsert app entry in artdock-registry.json and push
+        env:
+          METADATA_FILE: ${{ steps.resolve-metadata.outputs.metadata_file }}
+          APP_NAME: ${{ steps.resolve-metadata.outputs.app_name }}
+          APP_VERSION: ${{ steps.resolve-metadata.outputs.app_version }}
+        run: |
+          cat <<'EOF' > "$RUNNER_TEMP/upsert-registry.cjs"
+          const fs = require('fs');
+          const path = require('path');
+
+          function main() {
+            const metadataFile = process.env.METADATA_FILE;
+            if (!metadataFile || !fs.existsSync(metadataFile)) {
+              throw new Error(`Metadata file not found: "${metadataFile}"`);
+            }
+
+            const metadata = JSON.parse(fs.readFileSync(metadataFile, 'utf8'));
+            const registryPath = path.resolve(process.cwd(), '_artdock-registry', 'artdock-registry.json');
+
+            let registry = {
+              stationName: 'ArtDock Station',
+              updatedAt: new Date().toISOString(),
+              apps: [],
+              lastUpdated: new Date().toISOString(),
+            };
+
+            if (fs.existsSync(registryPath)) {
+              const rawContent = fs.readFileSync(registryPath, 'utf8').trim();
+              if (rawContent) {
+                registry = JSON.parse(rawContent);
+              }
+            }
+
+            if (!registry || typeof registry !== 'object' || Array.isArray(registry)) {
+              throw new Error('artdock-registry.json root must be a JSON object.');
+            }
+            if (!Array.isArray(registry.apps)) {
+              registry.apps = [];
+            }
+
+            const nowIso = new Date().toISOString();
+            const entry = {
+              id: metadata.id,
+              name: metadata.name,
+              description: metadata.description,
+              version: metadata.version,
+              buildNumber: metadata.buildNumber,
+              status: metadata.status,
+              repoUrl: metadata.repoUrl,
+              apkUrl: metadata.apkUrl,
+              iconUrl: metadata.iconUrl,
+              whatsNew: metadata.whatsNew,
+              changelog: metadata.changelog,
+              updatedAt: nowIso,
+            };
+
+            const existingIndex = registry.apps.findIndex(
+              (app) => app && typeof app === 'object' && app.id === entry.id
+            );
+
+            if (existingIndex >= 0) {
+              registry.apps[existingIndex] = {
+                ...registry.apps[existingIndex],
+                ...entry,
+              };
+            } else {
+              registry.apps.push(entry);
+            }
+
+            registry.updatedAt = nowIso;
+            registry.lastUpdated = nowIso;
+
+            const serialized = JSON.stringify(registry, null, 2) + '\n';
+            JSON.parse(serialized);
+            fs.writeFileSync(registryPath, serialized, 'utf8');
+
+            const verified = JSON.parse(fs.readFileSync(registryPath, 'utf8'));
+            if (!Array.isArray(verified.apps) || !verified.apps.some((app) => app && app.id === entry.id)) {
+              throw new Error(`Post-write validation failed for package "${entry.id}".`);
+            }
+
+            console.log(`Validated and updated ${registryPath} for ${entry.id} v${entry.version}.`);
+          }
+
+          main();
+          EOF
+
+          cd _artdock-registry
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          MAX_ATTEMPTS=3
+          for attempt in 1 2 3; do
+            (cd .. && node "$RUNNER_TEMP/upsert-registry.cjs")
+
+            if [ -z "$(git status --porcelain artdock-registry.json)" ]; then
+              echo "No changes detected in artdock-registry.json."
+              exit 0
+            fi
+
+            git add artdock-registry.json
+            git commit -m "chore(registry): update ${APP_NAME} to v${APP_VERSION}"
+
+            if git push origin HEAD:main; then
+              echo "Successfully pushed artdock-registry.json to main."
+              exit 0
+            fi
+
+            if [ "$attempt" -lt "$MAX_ATTEMPTS" ]; then
+              echo "Push attempt $attempt failed; rebasing onto latest origin/main and retrying..."
+              sleep 2
+              git fetch origin main
+              git reset --hard origin/main
+            fi
+          done
+
+          echo "Error: Failed to push artdock-registry.json after $MAX_ATTEMPTS attempts." >&2
+          exit 1
