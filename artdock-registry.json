@@ -14,6 +14,24 @@
       "iconUrl": "https://raw.githubusercontent.com/abVshel/jejak/main/assets/images/adaptive-icon.png",
       "changelog": "chore(release): bump version to 1.0.1 (versionCode 2) and enforce registry sync",
       "updatedAt": "2026-12-14T15:16:33.252Z"
+    },
+    {
+      "id": "com.artdock.station",
+      "name": "ArtDock",
+      "description": "Personal Android app station untuk memasang, memperbarui, dan mengelola rilisan aplikasi langsung dari GitHub.",
+      "version": "1.0.0",
+      "buildNumber": 1,
+      "status": "production",
+      "repoUrl": "https://github.com/abVshel/ArtDock",
+      "apkUrl": "https://github.com/abVshel/ArtDock/releases/download/v1.0.3/artdock.apk",
+      "iconUrl": "https://raw.githubusercontent.com/abVshel/ArtDock/main/assets/images/icon.png",
+      "whatsNew": [
+        "Restore extra.eas.projectId in app.json",
+        "Add self-update registry sync and clean feature highlights"
+      ],
+      "changelog": "• fix(eas): restore extra.eas.projectId in app.json\n• feat: add self-update registry sync and clean feature highlights",
+      "updatedAt": "2026-12-14T15:59:57.468Z"
     }
-  ]
+  ],
+  "lastUpdated": "2026-12-14T15:59:57.468Z"
 }
