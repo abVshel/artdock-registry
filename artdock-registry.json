@@ -23,14 +23,14 @@
       "buildNumber": 4,
       "status": "stable",
       "repoUrl": "https://github.com/abVshel/ArtDock",
-      "apkUrl": "https://github.com/abVshel/ArtDock/releases/download/v1.0.4/artdock.apk",
+      "apkUrl": "https://github.com/abVshel/ArtDock/releases/download/v1.0.5/artdock.apk",
       "iconUrl": "https://raw.githubusercontent.com/abVshel/ArtDock/main/assets/images/icon.png",
       "whatsNew": [
-        "Pembaruan stabilitas dan peningkatan performa aplikasi ArtDock 1.0.4."
+        "Remove duplicate metadata and technical changelog copy"
       ],
-      "changelog": "• fix(registry): tolerate unknown status and bump version to 1.0.4",
-      "updatedAt": "2026-12-14T16:22:05.760Z"
+      "changelog": "• refactor(ui): remove duplicate metadata and technical changelog copy",
+      "updatedAt": "2026-12-14T16:48:43.448Z"
     }
   ],
-  "lastUpdated": "2026-12-14T16:22:05.760Z"
+  "lastUpdated": "2026-12-14T16:48:43.448Z"
 }
