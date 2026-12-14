@@ -19,18 +19,18 @@
       "id": "com.artdock.station",
       "name": "ArtDock",
       "description": "Personal Android app station untuk memasang, memperbarui, dan mengelola rilisan aplikasi langsung dari GitHub.",
-      "version": "1.0.6",
-      "buildNumber": 6,
+      "version": "1.1.0",
+      "buildNumber": 7,
       "status": "stable",
       "repoUrl": "https://github.com/abVshel/ArtDock",
-      "apkUrl": "https://github.com/abVshel/ArtDock/releases/download/v1.0.6/artdock.apk",
+      "apkUrl": "https://github.com/abVshel/ArtDock/releases/download/v1.1.0/artdock.apk",
       "iconUrl": "https://raw.githubusercontent.com/abVshel/ArtDock/main/assets/images/icon.png",
       "whatsNew": [
-        "Move ArtDock self-update into Settings modal"
+        "Adopt crisp editorial monochrome layout and refined status header"
       ],
-      "changelog": "• chore(release): v1.0.6 (build 6)\n• feat(ui): move ArtDock self-update into Settings modal\n• chore(ci): add one-command automated release script",
-      "updatedAt": "2026-12-14T17:31:31.752Z"
+      "changelog": "• chore(release): v1.1.0 (build 7)\n• feat(ui): adopt crisp editorial monochrome layout and refined status header",
+      "updatedAt": "2026-12-14T19:33:09.753Z"
     }
   ],
-  "lastUpdated": "2026-12-14T17:31:31.752Z"
+  "lastUpdated": "2026-12-14T19:33:09.753Z"
 }
