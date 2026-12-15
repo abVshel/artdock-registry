@@ -29,17 +29,18 @@
       "id": "com.artdock.station",
       "name": "ArtDock",
       "description": "Personal Android app station untuk memasang, memperbarui, dan mengelola rilisan aplikasi langsung dari GitHub.",
-      "version": "1.2.3",
-      "buildNumber": 11,
+      "version": "1.2.4",
+      "buildNumber": 12,
       "status": "stable",
       "repoUrl": "https://github.com/abVshel/ArtDock",
-      "apkUrl": "https://github.com/abVshel/ArtDock/releases/download/v1.2.3/artdock.apk",
+      "apkUrl": "https://github.com/abVshel/ArtDock/releases/download/v1.2.4/artdock.apk",
       "iconUrl": "https://raw.githubusercontent.com/abVshel/ArtDock/main/assets/images/icon.png",
       "whatsNew": [
-        "Add fullscreen screenshot lightbox, automatic APK cache cleanup, and CLI screenshot auto-upload"
+        "Use 1MB chunked streaming SHA-256 verification for large APKs",
+        "Automate Expo eas.json, release script, projectId init, and keystore setup"
       ],
-      "changelog": "• chore(release): v1.2.3 (build 11)\n• feat: add fullscreen screenshot lightbox, automatic APK cache cleanup, and CLI screenshot auto-upload",
-      "updatedAt": "2026-12-15T05:12:40.301Z"
+      "changelog": "• chore(release): v1.2.4 (build 12)\n• fix(installer): use 1MB chunked streaming SHA-256 verification for large APKs\n• feat(cli): automate Expo eas.json, release script, projectId init, and keystore setup\n• chore: generalize release script for cross-project reuse",
+      "updatedAt": "2026-12-15T10:56:57.296Z"
     },
     {
       "id": "com.keeply.vault",
@@ -62,5 +63,5 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-15T10:31:56.853Z"
+  "lastUpdated": "2026-12-15T10:56:57.296Z"
 }
