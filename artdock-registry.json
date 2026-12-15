@@ -50,12 +50,18 @@
       "status": "stable",
       "channel": "stable",
       "repoUrl": "https://github.com/abVshel/Keeply",
-      "apkUrl": "https://github.com/abVshel/Keeply/releases/latest/download/app-release.apk",
+      "apkUrl": "https://github.com/abVshel/Keeply/releases/download/v1.0.0/app-release.apk",
       "iconUrl": "https://raw.githubusercontent.com/abVshel/Keeply/main/assets/icon.png",
       "screenshots": [],
-      "changelog": "Entri awal Keeply terdaftar untuk rilis otomatis melalui ArtDock.",
-      "updatedAt": "2026-12-15T08:40:00.000Z"
+      "changelog": "• fix(build): add @lottiefiles/dotlottie-react peer dependency for Lottie bundling\n• chore(eas): link Keeply projectId in app.json\n• feat: initial Keeply v1.0.0 Y2K personal document vault with ML Kit scanner\n• feat: initial Keeply v1.0.0 Y2K personal document vault with ML Kit scanner\n• Initial commit",
+      "updatedAt": "2026-12-15T09:34:43.056Z",
+      "fileSizeBytes": 138689359,
+      "sha256": "e317e5262cc68bc6f09554a25f68872a87e7104cd62831f5ea01f182f1d7d3d9",
+      "whatsNew": [
+        "Add @lottiefiles/dotlottie-react peer dependency for Lottie bundling",
+        "Initial Keeply v1.0.0 Y2K personal document vault with ML Kit scanner"
+      ]
     }
   ],
-  "lastUpdated": "2026-12-15T08:40:00.000Z"
+  "lastUpdated": "2026-12-15T09:34:43.056Z"
 }
