@@ -46,22 +46,23 @@
       "id": "com.keeply.vault",
       "name": "Keeply",
       "description": "Personal document vault with Y2K retro OS interface, smart expiration reminders, and offline ML Kit document scanner.",
-      "version": "1.0.1",
-      "buildNumber": 2,
+      "version": "1.0.2",
+      "buildNumber": 3,
       "status": "stable",
       "channel": "stable",
       "repoUrl": "https://github.com/abVshel/Keeply",
-      "apkUrl": "https://github.com/abVshel/Keeply/releases/download/v1.0.1/app-release.apk",
+      "apkUrl": "https://github.com/abVshel/Keeply/releases/download/v1.0.2/app-release.apk",
       "iconUrl": "https://raw.githubusercontent.com/abVshel/Keeply/main/assets/icon.png",
       "screenshots": [],
-      "changelog": "• chore(release): v1.0.1 (build 2)\n• fix(scan): add persistent scan drafts and explicit save error handling\n• chore: add generic automated release script",
-      "updatedAt": "2026-12-15T10:31:56.853Z",
-      "fileSizeBytes": 138697103,
-      "sha256": "10943812bae60e70443037ec5a28796d0cc9118850b8c69bc6ca80b0c1a7b5b4",
+      "changelog": "• fix(deps): sync package-lock.json with new dependencies\n• chore(release): v1.0.2 (build 3)\n• feat(scan): add cropping and Y2K document enhance modal for gallery import",
+      "updatedAt": "2026-12-15T20:21:31.369Z",
+      "fileSizeBytes": 138808615,
+      "sha256": "863fdb3d7a5b17ef09a9f1153780a287f12b21efbeecf95f71bdb68d1c3230ce",
       "whatsNew": [
-        "Add persistent scan drafts and explicit save error handling"
+        "Sync package-lock.json with new dependencies",
+        "Add cropping and Y2K document enhance modal for gallery import"
       ]
     }
   ],
-  "lastUpdated": "2026-12-15T10:56:57.296Z"
+  "lastUpdated": "2026-12-15T20:21:31.369Z"
 }
