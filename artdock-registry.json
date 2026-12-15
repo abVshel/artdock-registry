@@ -19,18 +19,19 @@
       "id": "com.artdock.station",
       "name": "ArtDock",
       "description": "Personal Android app station untuk memasang, memperbarui, dan mengelola rilisan aplikasi langsung dari GitHub.",
-      "version": "1.2.1",
-      "buildNumber": 9,
+      "version": "1.2.2",
+      "buildNumber": 10,
       "status": "stable",
       "repoUrl": "https://github.com/abVshel/ArtDock",
-      "apkUrl": "https://github.com/abVshel/ArtDock/releases/download/v1.2.1/artdock.apk",
+      "apkUrl": "https://github.com/abVshel/ArtDock/releases/download/v1.2.2/artdock.apk",
       "iconUrl": "https://raw.githubusercontent.com/abVshel/ArtDock/main/assets/images/icon.png",
       "whatsNew": [
-        "Migrate splash config to expo-splash-screen plugin and sync SDK 58 deps"
+        "Add cross-language app onboarding CLI, monochrome launcher icon, and editorial UI",
+        "Update Android launcher, adaptive, and splash icons to monochrome"
       ],
-      "changelog": "• chore(release): v1.2.1 (build 9)\n• fix(build): migrate splash config to expo-splash-screen plugin and sync SDK 58 deps",
-      "updatedAt": "2026-12-15T04:00:06.125Z"
+      "changelog": "• chore(release): v1.2.2 (build 10)\n• feat: add cross-language app onboarding CLI, monochrome launcher icon, and editorial UI\n• feat(branding): update Android launcher, adaptive, and splash icons to monochrome",
+      "updatedAt": "2026-12-15T04:40:17.744Z"
     }
   ],
-  "lastUpdated": "2026-12-15T04:00:06.125Z"
+  "lastUpdated": "2026-12-15T04:40:17.744Z"
 }
