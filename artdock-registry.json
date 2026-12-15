@@ -19,18 +19,18 @@
       "id": "com.artdock.station",
       "name": "ArtDock",
       "description": "Personal Android app station untuk memasang, memperbarui, dan mengelola rilisan aplikasi langsung dari GitHub.",
-      "version": "1.1.0",
-      "buildNumber": 7,
+      "version": "1.2.1",
+      "buildNumber": 9,
       "status": "stable",
       "repoUrl": "https://github.com/abVshel/ArtDock",
-      "apkUrl": "https://github.com/abVshel/ArtDock/releases/download/v1.1.0/artdock.apk",
+      "apkUrl": "https://github.com/abVshel/ArtDock/releases/download/v1.2.1/artdock.apk",
       "iconUrl": "https://raw.githubusercontent.com/abVshel/ArtDock/main/assets/images/icon.png",
       "whatsNew": [
-        "Adopt crisp editorial monochrome layout and refined status header"
+        "Migrate splash config to expo-splash-screen plugin and sync SDK 58 deps"
       ],
-      "changelog": "• chore(release): v1.1.0 (build 7)\n• feat(ui): adopt crisp editorial monochrome layout and refined status header",
-      "updatedAt": "2026-12-14T19:33:09.753Z"
+      "changelog": "• chore(release): v1.2.1 (build 9)\n• fix(build): migrate splash config to expo-splash-screen plugin and sync SDK 58 deps",
+      "updatedAt": "2026-12-15T04:00:06.125Z"
     }
   ],
-  "lastUpdated": "2026-12-14T19:33:09.753Z"
+  "lastUpdated": "2026-12-15T04:00:06.125Z"
 }
