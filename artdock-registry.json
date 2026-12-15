@@ -29,19 +29,18 @@
       "id": "com.artdock.station",
       "name": "ArtDock",
       "description": "Personal Android app station untuk memasang, memperbarui, dan mengelola rilisan aplikasi langsung dari GitHub.",
-      "version": "1.2.2",
-      "buildNumber": 10,
+      "version": "1.2.3",
+      "buildNumber": 11,
       "status": "stable",
       "repoUrl": "https://github.com/abVshel/ArtDock",
-      "apkUrl": "https://github.com/abVshel/ArtDock/releases/download/v1.2.2/artdock.apk",
+      "apkUrl": "https://github.com/abVshel/ArtDock/releases/download/v1.2.3/artdock.apk",
       "iconUrl": "https://raw.githubusercontent.com/abVshel/ArtDock/main/assets/images/icon.png",
       "whatsNew": [
-        "Add cross-language app onboarding CLI, monochrome launcher icon, and editorial UI",
-        "Update Android launcher, adaptive, and splash icons to monochrome"
+        "Add fullscreen screenshot lightbox, automatic APK cache cleanup, and CLI screenshot auto-upload"
       ],
-      "changelog": "• chore(release): v1.2.2 (build 10)\n• feat: add cross-language app onboarding CLI, monochrome launcher icon, and editorial UI\n• feat(branding): update Android launcher, adaptive, and splash icons to monochrome",
-      "updatedAt": "2026-12-15T04:40:17.744Z"
+      "changelog": "• chore(release): v1.2.3 (build 11)\n• feat: add fullscreen screenshot lightbox, automatic APK cache cleanup, and CLI screenshot auto-upload",
+      "updatedAt": "2026-12-15T05:12:40.301Z"
     }
   ],
-  "lastUpdated": "2026-12-15T04:40:17.744Z"
+  "lastUpdated": "2026-12-15T05:12:40.301Z"
 }
