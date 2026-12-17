@@ -1,6 +1,6 @@
 {
   "stationName": "ArtDock Station",
-  "updatedAt": "2026-12-15T08:40:00Z",
+  "updatedAt": "2026-12-17T17:40:07.775Z",
   "apps": [
     {
       "id": "com.jejak.retroapp",
@@ -78,7 +78,8 @@
       "version": "1.0.1",
       "buildNumber": 2,
       "status": "beta",
-      "channel": "beta",
+      "channel": "internal",
+      "visibility": "private",
       "repoUrl": "https://github.com/abVshel/CrimsonLens",
       "apkUrl": "https://github.com/abVshel/CrimsonLens/releases/download/v1.0.1/app-release.apk",
       "iconUrl": "https://raw.githubusercontent.com/abVshel/CrimsonLens/main/assets/images/icon.png",
