@@ -74,23 +74,24 @@
       "id": "com.crimsonlens.app",
       "name": "CrimsonLens",
       "description": "Vertical manhwa reader, gallery image extractor, and HD video stream downloader.",
-      "version": "1.0.2",
-      "buildNumber": 3,
+      "version": "1.0.3",
+      "buildNumber": 4,
       "status": "beta",
       "channel": "internal",
       "visibility": "private",
       "repoUrl": "https://github.com/abVshel/CrimsonLens",
-      "apkUrl": "https://github.com/abVshel/CrimsonLens/releases/download/v1.0.2/app-release.apk",
+      "apkUrl": "https://github.com/abVshel/CrimsonLens/releases/download/v1.0.3/app-release.apk",
       "iconUrl": "https://raw.githubusercontent.com/abVshel/artdock-registry/main/assets/icons/com-crimsonlens-app/icon.png",
       "screenshots": [],
-      "changelog": "• chore(release): v1.0.2 (build 3)\n• fix(release): switch eas appVersionSource to local and preserve registry metadata",
-      "updatedAt": "2026-12-17T19:08:11.199Z",
-      "fileSizeBytes": 83168323,
-      "sha256": "47c9d5d92cbae912e529a984097a8c34295b2b18faa2d5e9a5f07540488ff25a",
+      "changelog": "• chore(release): v1.0.3 (build 4)\n• feat: add parent directory crawler, manhwa catalog discovery, and QA fixes\n• feat: add direct video fallback, vidlyx per-file extractor, and WebView anti-ad shield",
+      "updatedAt": "2026-12-17T20:23:19.932Z",
+      "fileSizeBytes": 84870251,
+      "sha256": "d7568a88bcfb2a0a2c5979b4933990063b9ce963e7bbee92134df75cb4323763",
       "whatsNew": [
-        "Switch eas appVersionSource to local and preserve registry metadata"
+        "Add parent directory crawler, manhwa catalog discovery, and QA fixes",
+        "Add direct video fallback, vidlyx per-file extractor, and WebView anti-ad shield"
       ]
     }
   ],
-  "lastUpdated": "2026-12-17T19:08:11.199Z"
+  "lastUpdated": "2026-12-17T20:23:19.932Z"
 }
