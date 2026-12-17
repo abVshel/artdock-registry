@@ -74,26 +74,23 @@
       "id": "com.crimsonlens.app",
       "name": "CrimsonLens",
       "description": "Vertical manhwa reader, gallery image extractor, and HD video stream downloader.",
-      "version": "1.0.1",
-      "buildNumber": 2,
+      "version": "1.0.2",
+      "buildNumber": 3,
       "status": "beta",
       "channel": "internal",
       "visibility": "private",
       "repoUrl": "https://github.com/abVshel/CrimsonLens",
-      "apkUrl": "https://github.com/abVshel/CrimsonLens/releases/download/v1.0.1/app-release.apk",
+      "apkUrl": "https://github.com/abVshel/CrimsonLens/releases/download/v1.0.2/app-release.apk",
       "iconUrl": "https://raw.githubusercontent.com/abVshel/artdock-registry/main/assets/icons/com-crimsonlens-app/icon.png",
       "screenshots": [],
-      "changelog": "• chore(release): v1.0.1 (build 2)\n• chore: add initial android versionCode for release script\n• chore: onboard CrimsonLens to ArtDock auto-release\n• chore: initial commit\n• Initial commit",
-      "updatedAt": "2026-12-17T17:40:07.775Z",
-      "fileSizeBytes": 83168319,
-      "sha256": "5933aba4aea8f2535eed1a72ce76b14d49878ead68ad944db0a7aaa2ffdeceef",
+      "changelog": "• chore(release): v1.0.2 (build 3)\n• fix(release): switch eas appVersionSource to local and preserve registry metadata",
+      "updatedAt": "2026-12-17T19:08:11.199Z",
+      "fileSizeBytes": 83168323,
+      "sha256": "47c9d5d92cbae912e529a984097a8c34295b2b18faa2d5e9a5f07540488ff25a",
       "whatsNew": [
-        "V1.0.1 (build 2)",
-        "Add initial android versionCode for release script",
-        "Onboard CrimsonLens to ArtDock auto-release",
-        "Initial commit"
+        "Switch eas appVersionSource to local and preserve registry metadata"
       ]
     }
   ],
-  "lastUpdated": "2026-12-17T18:23:13.506Z"
+  "lastUpdated": "2026-12-17T19:08:11.199Z"
 }
