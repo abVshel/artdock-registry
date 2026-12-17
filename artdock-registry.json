@@ -53,7 +53,15 @@
       "repoUrl": "https://github.com/abVshel/Keeply",
       "apkUrl": "https://github.com/abVshel/Keeply/releases/download/v1.0.2/app-release.apk",
       "iconUrl": "https://raw.githubusercontent.com/abVshel/Keeply/main/assets/icon.png",
-      "screenshots": [],
+      "screenshots": [
+        "https://raw.githubusercontent.com/abVshel/artdock-registry/main/assets/screenshots/com-keeply-vault/Keeply-1.jpeg",
+        "https://raw.githubusercontent.com/abVshel/artdock-registry/main/assets/screenshots/com-keeply-vault/Keeply-2.jpeg",
+        "https://raw.githubusercontent.com/abVshel/artdock-registry/main/assets/screenshots/com-keeply-vault/Keeply-3.jpeg",
+        "https://raw.githubusercontent.com/abVshel/artdock-registry/main/assets/screenshots/com-keeply-vault/Keeply-4.jpeg",
+        "https://raw.githubusercontent.com/abVshel/artdock-registry/main/assets/screenshots/com-keeply-vault/Keeply-5.jpeg",
+        "https://raw.githubusercontent.com/abVshel/artdock-registry/main/assets/screenshots/com-keeply-vault/Keeply-6.jpeg",
+        "https://raw.githubusercontent.com/abVshel/artdock-registry/main/assets/screenshots/com-keeply-vault/Keeply-7.jpeg"
+      ],
       "changelog": "• fix(deps): sync package-lock.json with new dependencies\n• chore(release): v1.0.2 (build 3)\n• feat(scan): add cropping and Y2K document enhance modal for gallery import",
       "updatedAt": "2026-12-15T20:21:31.369Z",
       "fileSizeBytes": 138808615,
