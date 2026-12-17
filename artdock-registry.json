@@ -29,18 +29,17 @@
       "id": "com.artdock.station",
       "name": "ArtDock",
       "description": "Personal Android app station untuk memasang, memperbarui, dan mengelola rilisan aplikasi langsung dari GitHub.",
-      "version": "1.2.5",
-      "buildNumber": 13,
+      "version": "1.2.6",
+      "buildNumber": 14,
       "status": "stable",
       "repoUrl": "https://github.com/abVshel/ArtDock",
-      "apkUrl": "https://github.com/abVshel/ArtDock/releases/download/v1.2.5/artdock.apk",
+      "apkUrl": "https://github.com/abVshel/ArtDock/releases/download/v1.2.6/artdock.apk",
       "iconUrl": "https://raw.githubusercontent.com/abVshel/ArtDock/main/assets/images/icon.png",
       "whatsNew": [
-        "Add Developer Mode and private app access guard",
-        "Add automated screenshot sync via GitHub Contents API"
+        "Improve self-update version detection and refresh sync"
       ],
-      "changelog": "• chore(release): v1.2.5 (build 13)\n• feat(dev): add Developer Mode and private app access guard\n• feat(cli): add automated screenshot sync via GitHub Contents API",
-      "updatedAt": "2026-12-17T17:39:52.382Z"
+      "changelog": "• chore(release): v1.2.6 (build 14)\n• fix(registry): improve self-update version detection and refresh sync",
+      "updatedAt": "2026-12-17T18:23:13.506Z"
     },
     {
       "id": "com.keeply.vault",
@@ -96,5 +95,5 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-17T18:03:06.172Z"
+  "lastUpdated": "2026-12-17T18:23:13.506Z"
 }
