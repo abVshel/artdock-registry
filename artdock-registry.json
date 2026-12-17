@@ -70,7 +70,22 @@
         "Sync package-lock.json with new dependencies",
         "Add cropping and Y2K document enhance modal for gallery import"
       ]
+    },
+    {
+      "id": "com.crimsonlens.app",
+      "name": "CrimsonLens",
+      "description": "Vertical manhwa reader, gallery image extractor, and HD video stream downloader.",
+      "version": "1.0.0",
+      "buildNumber": 1,
+      "status": "beta",
+      "channel": "beta",
+      "repoUrl": "https://github.com/abVshel/CrimsonLens",
+      "apkUrl": "https://github.com/abVshel/CrimsonLens/releases/latest/download/app-release.apk",
+      "iconUrl": "https://raw.githubusercontent.com/abVshel/CrimsonLens/main/assets/images/icon.png",
+      "screenshots": [],
+      "changelog": "Entri awal CrimsonLens terdaftar untuk rilis otomatis melalui ArtDock.",
+      "updatedAt": "2026-12-17T17:08:56.694Z"
     }
   ],
-  "lastUpdated": "2026-12-17T13:19:38.891Z"
+  "lastUpdated": "2026-12-17T17:09:23.562Z"
 }
