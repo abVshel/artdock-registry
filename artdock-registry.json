@@ -82,7 +82,7 @@
       "visibility": "private",
       "repoUrl": "https://github.com/abVshel/CrimsonLens",
       "apkUrl": "https://github.com/abVshel/CrimsonLens/releases/download/v1.0.1/app-release.apk",
-      "iconUrl": "https://raw.githubusercontent.com/abVshel/CrimsonLens/main/assets/images/icon.png",
+      "iconUrl": "https://raw.githubusercontent.com/abVshel/artdock-registry/main/assets/icons/com-crimsonlens-app/icon.png",
       "screenshots": [],
       "changelog": "• chore(release): v1.0.1 (build 2)\n• chore: add initial android versionCode for release script\n• chore: onboard CrimsonLens to ArtDock auto-release\n• chore: initial commit\n• Initial commit",
       "updatedAt": "2026-12-17T17:40:07.775Z",
@@ -96,5 +96,5 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-17T17:40:07.775Z"
+  "lastUpdated": "2026-12-17T18:03:06.172Z"
 }
