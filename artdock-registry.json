@@ -75,17 +75,25 @@
       "id": "com.crimsonlens.app",
       "name": "CrimsonLens",
       "description": "Vertical manhwa reader, gallery image extractor, and HD video stream downloader.",
-      "version": "1.0.0",
-      "buildNumber": 1,
+      "version": "1.0.1",
+      "buildNumber": 2,
       "status": "beta",
       "channel": "beta",
       "repoUrl": "https://github.com/abVshel/CrimsonLens",
-      "apkUrl": "https://github.com/abVshel/CrimsonLens/releases/latest/download/app-release.apk",
+      "apkUrl": "https://github.com/abVshel/CrimsonLens/releases/download/v1.0.1/app-release.apk",
       "iconUrl": "https://raw.githubusercontent.com/abVshel/CrimsonLens/main/assets/images/icon.png",
       "screenshots": [],
-      "changelog": "Entri awal CrimsonLens terdaftar untuk rilis otomatis melalui ArtDock.",
-      "updatedAt": "2026-12-17T17:08:56.694Z"
+      "changelog": "• chore(release): v1.0.1 (build 2)\n• chore: add initial android versionCode for release script\n• chore: onboard CrimsonLens to ArtDock auto-release\n• chore: initial commit\n• Initial commit",
+      "updatedAt": "2026-12-17T17:40:07.775Z",
+      "fileSizeBytes": 83168319,
+      "sha256": "5933aba4aea8f2535eed1a72ce76b14d49878ead68ad944db0a7aaa2ffdeceef",
+      "whatsNew": [
+        "V1.0.1 (build 2)",
+        "Add initial android versionCode for release script",
+        "Onboard CrimsonLens to ArtDock auto-release",
+        "Initial commit"
+      ]
     }
   ],
-  "lastUpdated": "2026-12-17T17:39:52.382Z"
+  "lastUpdated": "2026-12-17T17:40:07.775Z"
 }
