@@ -74,23 +74,23 @@
       "id": "com.crimsonlens.app",
       "name": "CrimsonLens",
       "description": "Vertical manhwa reader, gallery image extractor, and HD video stream downloader.",
-      "version": "1.0.4",
-      "buildNumber": 5,
+      "version": "1.0.5",
+      "buildNumber": 6,
       "status": "beta",
       "channel": "internal",
       "visibility": "private",
       "repoUrl": "https://github.com/abVshel/CrimsonLens",
-      "apkUrl": "https://github.com/abVshel/CrimsonLens/releases/download/v1.0.4/app-release.apk",
+      "apkUrl": "https://github.com/abVshel/CrimsonLens/releases/download/v1.0.5/app-release.apk",
       "iconUrl": "https://raw.githubusercontent.com/abVshel/artdock-registry/main/assets/icons/com-crimsonlens-app/icon.png",
       "screenshots": [],
-      "changelog": "• chore(release): v1.0.4 (build 5)\n• fix: support sixma.cloud folder/file hierarchy and extensionless CDN streams",
-      "updatedAt": "2026-12-18T03:00:44.241Z",
-      "fileSizeBytes": 84883039,
-      "sha256": "1be00305a1bf7b46785950e35a78e112c7af55483ac533b08571bc1e4926c80b",
+      "changelog": "• chore(release): v1.0.5 (build 6)\n• feat: add manhwalanded adapter, Madara fallbacks, sixma.cloud crawler, and UI polish",
+      "updatedAt": "2026-12-18T04:24:48.718Z",
+      "fileSizeBytes": 84917819,
+      "sha256": "3ad151047967ad9ba3b2fda2dc8194ae36f95fffabf52a459504011e0bbe0b1a",
       "whatsNew": [
-        "Support sixma.cloud folder/file hierarchy and extensionless CDN streams"
+        "Add manhwalanded adapter, Madara fallbacks, sixma.cloud crawler, and UI polish"
       ]
     }
   ],
-  "lastUpdated": "2026-12-18T03:00:44.241Z"
+  "lastUpdated": "2026-12-18T04:24:48.718Z"
 }
